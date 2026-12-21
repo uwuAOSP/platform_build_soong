@@ -304,6 +304,8 @@ func (f *filesystemCreator) createVbmetaPartitions(ctx android.LoadHookContext, 
 		for _, customPartition := range partitionVars.CustomImagesPartitions {
 			if partitionVars.PartitionQualifiedVariables[customPartition].BoardAvbKeyPath != "" {
 				chainedPartitionModules = append(chainedPartitionModules, customPartition)
+			} else {
+				includePartitionModules = append(includePartitionModules, customPartition)
 			}
 		}
 	}
